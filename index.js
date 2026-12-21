@@ -278,7 +278,7 @@ class SoundrInstance extends InstanceBase {
 	}
 
 	async configUpdated(config) {
-		tThis = this
+		const tThis = this
 		this.config = config
 		this.isReady = false
 		this.log('info', 'Config updated, connecting to ' + this.config.host + ':' + this.config.port)
@@ -288,13 +288,13 @@ class SoundrInstance extends InstanceBase {
 			bent('GET', 200, 'http://' + this.config.host + ':' + this.config['port'] + '/v1/list', 'json')().then(
 				function handleList(body) {
 					tThis.updateStatus(InstanceStatus.Ok)
-					tThis.log('Connected to ' + this.config.host)
+					tThis.log('Connected to ' + tThis.config.host)
 					tThis.log(body)
 					tThis.isReady = true
 				}
 			).catch(function handleFail(reason) {
 				tThis.updateStatus(InstanceStatus.ConnectionFailure)
-				tThis.log('error', 'Failed to connect to ' + this.config.host + ' - ' + reason)
+				tThis.log('error', 'Failed to connect to ' + tThis.config.host + ' - ' + reason)
 			})
 		} else {
 			this.updateStatus(InstanceStatus.BadConfig)
@@ -303,7 +303,7 @@ class SoundrInstance extends InstanceBase {
 
 	async destroy() {
 		clearInterval(this.intervalId)
-		this.debug('destroy')
+		this.log('debug', 'destroy')
 	}
 }
 
